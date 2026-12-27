@@ -19,23 +19,34 @@
 	<a {href} target="_blank" rel="noopener noreferrer" class="footer-link {linkClass}">{label}</a>
 {/snippet}
 
+{#snippet middot()}
+	<span aria-hidden="true" class="text-gray-300">&middot;</span>
+{/snippet}
+
 {#if !$footerStore}
 	<footer class="mt-auto border-t border-gray-200 bg-white">
 		<div
-			class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 text-[11px] leading-snug text-gray-500 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 lg:px-8 lg:py-2"
+			class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-3 text-[11px] leading-snug text-gray-500 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-4 md:py-1 lg:px-8"
 		>
-			<p class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-				<span class="font-medium text-gray-700">&copy; {new Date().getFullYear()} ToolSmith</span>
-				<span
-					class="rounded-full border border-gray-200 bg-gray-50 px-2 py-px font-mono text-[10px] leading-normal text-gray-600"
-				>
-					<span class="sr-only">Version:</span>
-					{__APP_VERSION__}
+			<!-- Each middot sits inside the item before it, so a wrapped line never starts with one. -->
+			<p class="flex flex-wrap items-center gap-x-1.5 gap-y-1 whitespace-nowrap">
+				<span class="font-medium text-gray-700">&copy; {new Date().getFullYear()} CardSmith</span>
+				<span class="inline-flex items-center gap-1.5">
+					<span
+						class="rounded-full border border-gray-200 bg-gray-50 px-2 py-px font-mono text-[10px] leading-normal text-gray-600"
+					>
+						<span class="sr-only">Version:</span>
+						{__APP_VERSION__}
+					</span>
+					{@render middot()}
 				</span>
-				<span aria-hidden="true" class="text-gray-300">&middot;</span>
-				<span>by {@render external('https://asternberg.xyz', 'Austin Sternberg')}</span>
+				<span class="inline-flex items-center gap-1.5">
+					<span>by {@render external('https://asternberg.xyz', 'Austin Sternberg')}</span>
+					{@render middot()}
+				</span>
+				<span>Built with {@render external('https://typst.app', 'Typst')}</span>
 			</p>
-			<div class="flex flex-wrap items-center gap-2">
+			<div class="flex flex-wrap items-center gap-2 md:shrink-0">
 				<a
 					href="https://github.com/YoyoJesus/CardSmith"
 					target="_blank"
